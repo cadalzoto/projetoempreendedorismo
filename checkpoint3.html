@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Construindo o Modelo de Negócio | Projeto Empreendedorismo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Projeto Empreendedorismo</a>
+    <div class="nav-right">
+      <button onclick="document.body.classList.toggle('high-contrast')">Acessibilidade</button>
+    </div>
+  </header>
+  <main>
+    <div class="back-button" onclick="history.back()">← Voltar aos Checkpoints</div>
+    <h1>3 – Construindo o Modelo de Negócio</h1>
+    <p>Preencha os blocos essenciais do seu modelo:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <textarea id="valor" placeholder="Proposta de Valor" style="height:100px;padding:12px;border:1px solid #ddd;border-radius:8px;"></textarea>
+      <textarea id="canais" placeholder="Canais de Venda e Comunicação" style="height:100px;padding:12px;border:1px solid #ddd;border-radius:8px;"></textarea>
+      <textarea id="receitas" placeholder="Fontes de Receita" style="height:100px;padding:12px;border:1px solid #ddd;border-radius:8px;"></textarea>
+      <textarea id="custos" placeholder="Estrutura de Custos" style="height:100px;padding:12px;border:1px solid #ddd;border-radius:8px;"></textarea>
+    </div>
+    
+    <div style="margin:20px 0;">
+      <button onclick="saveAndNext()" style="background:#2a9d8f;color:white;padding:12px 24px;border:none;border-radius:6px;font-weight:bold;margin-right:10px;">
+        ✅ Salvar e Ir para o Próximo
+      </button>
+      <button onclick="saveOnly()" style="background:#6c757d;color:white;padding:12px 24px;border:none;border-radius:6px;">
+        Salvar e Continuar Depois
+      </button>
+    </div>
+
+    <div class="outputs"><h3>✅ Saídas Parciais</h3><ul><li>Canvas completo</li><li>Análise SWOT</li><li>Estratégia de vendas</li></ul></div>
+    <div class="gamification"><h3>🏆 Insígnia</h3><div class="badge">Arquiteto do Negócio</div></div>
+  </main>
+  <script>
+    const progress = JSON.parse(localStorage.getItem('empreendedorismo-progress')) || {};
+    if (!progress[2]?.completed) {
+      alert("⚠️ Complete o Checkpoint 2 primeiro.");
+      window.location.href = "index.html";
+    }
+
+    function saveProgress(id, data) {
+      let p = JSON.parse(localStorage.getItem('empreendedorismo-progress')) || {};
+      p[id] = { completed: true, ...data };
+      localStorage.setItem('empreendedorismo-progress', JSON.stringify(p));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const d = progress[3] || {};
+      document.getElementById('valor').value = d.valor || '';
+      document.getElementById('canais').value = d.canais || '';
+      document.getElementById('receitas').value = d.receitas || '';
+      document.getElementById('custos').value = d.custos || '';
+    });
+
+    function saveData() {
+      const v = document.getElementById('valor').value.trim();
+      const ca = document.getElementById('canais').value.trim();
+      const r = document.getElementById('receitas').value.trim();
+      const cu = document.getElementById('custos').value.trim();
+      if (!v || !ca || !r || !cu) {
+        alert("⚠️ Preencha todos os campos.");
+        return false;
+      }
+      const notes = "Proposta de Valor: " + v + "\nCanais: " + ca + "\nReceitas: " + r + "\nCustos: " + cu;
+      saveProgress(3, { valor: v, canais: ca, receitas: r, custos: cu, notes });
+      return true;
+    }
+
+    function saveOnly() {
+      if (saveData()) {
+        alert('✅ Salvo! Você pode continuar depois.');
+      }
+    }
+
+    function saveAndNext() {
+      if (saveData()) {
+        alert('✅ Salvo! Indo para o próximo passo...');
+        setTimeout(() => {
+          window.location.href = "checkpoint4.html";
+        }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>

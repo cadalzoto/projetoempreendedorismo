@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gerenciando os Recursos | Projeto Empreendedorismo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Projeto Empreendedorismo</a>
+    <div class="nav-right">
+      <button onclick="document.body.classList.toggle('high-contrast')">Acessibilidade</button>
+    </div>
+  </header>
+  <main>
+    <div class="back-button" onclick="history.back()">← Voltar aos Checkpoints</div>
+    <h1>4 – Gerenciando os Recursos</h1>
+    <p>Simule cenários financeiros para seu negócio:</p>
+    <label>Investimento Inicial (R$): <input type="number" id="investimento" placeholder="Ex: 20000"></label><br><br>
+    <label>Custos Mensais Fixos (R$): <input type="number" id="fixos" placeholder="Ex: 5000"></label><br><br>
+    <label>Receita Mensal Estimada (R$): <input type="number" id="receita" placeholder="Ex: 8000"></label><br><br>
+    
+    <div style="margin:20px 0;">
+      <button onclick="saveAndNext()" style="background:#2a9d8f;color:white;padding:12px 24px;border:none;border-radius:6px;font-weight:bold;margin-right:10px;">
+        ✅ Salvar e Ir para a Grande Decisão
+      </button>
+      <button onclick="saveOnly()" style="background:#6c757d;color:white;padding:12px 24px;border:none;border-radius:6px;">
+        Salvar e Finalizar Depois
+      </button>
+    </div>
+
+    <div class="outputs"><h3>✅ Saídas Parciais</h3><ul><li>Estrutura financeira</li><li>Projeções de cenários</li><li>Indicadores principais</li></ul></div>
+    <div class="gamification"><h3>🏆 Insígnia</h3><div class="badge">Guardião dos Recursos</div></div>
+  </main>
+  <script>
+    const progress = JSON.parse(localStorage.getItem('empreendedorismo-progress')) || {};
+    if (!progress[3]?.completed) {
+      alert("⚠️ Complete o Checkpoint 3 primeiro.");
+      window.location.href = "index.html";
+    }
+
+    function saveProgress(id, data) {
+      let p = JSON.parse(localStorage.getItem('empreendedorismo-progress')) || {};
+      p[id] = { completed: true, ...data };
+      localStorage.setItem('empreendedorismo-progress', JSON.stringify(p));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const d = progress[4] || {};
+      document.getElementById('investimento').value = d.investimento || '';
+      document.getElementById('fixos').value = d.fixos || '';
+      document.getElementById('receita').value = d.receita || '';
+    });
+
+    function saveData() {
+      const inv = document.getElementById('investimento').value;
+      const fix = document.getElementById('fixos').value;
+      const rec = document.getElementById('receita').value;
+      if (!inv || !fix || !rec) {
+        alert("⚠️ Preencha todos os campos.");
+        return false;
+      }
+      const pe = (parseFloat(fix) > 0 && parseFloat(rec) > 0) ? Math.ceil(parseFloat(fix) / parseFloat(rec)) : 'N/A';
+      const notes = "Investimento Inicial: R$ " + inv + "\nCustos Fixos: R$ " + fix + "\nReceita Mensal: R$ " + rec + "\nPonto de Equilíbrio: " + pe + " meses";
+      saveProgress(4, { investimento: inv, fixos: fix, receita: rec, notes });
+      return true;
+    }
+
+    function saveOnly() {
+      if (saveData()) {
+        alert('✅ Salvo! Você pode finalizar depois.');
+      }
+    }
+
+    function saveAndNext() {
+      if (saveData()) {
+        alert('✅ Salvo! Indo para a Grande Decisão...');
+        setTimeout(() => {
+          window.location.href = "final-boss.html";
+        }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>O Início da Jornada | Projeto Empreendedorismo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+<a href="index.html" class="logo">Projeto Empreendedorismo</a>
+    <div class="nav-right">
+      <button onclick="document.body.classList.toggle('high-contrast')">Acessibilidade</button>
+    </div>
+  </header>
+  <main>
+    <div class="back-button" onclick="history.back()">← Voltar aos Checkpoints</div>
+    <h1>1 – O Início da Jornada</h1>
+    <p>Quem é você como empreendedor? Responda às perguntas abaixo:</p>
+    <textarea id="perfil" placeholder="Meu perfil empreendedor: habilidades, motivações e estilo..." style="width:100%;height:120px;padding:12px;margin:16px 0;border:1px solid #ddd;border-radius:8px;"></textarea>
+    <textarea id="negocio" placeholder="Tipo de negócio escolhido (Startup ou Tradicional) e ideia principal..." style="width:100%;height:120px;padding:12px;margin:16px 0;border:1px solid #ddd;border-radius:8px;"></textarea>
+    
+    <div style="margin:20px 0;">
+      <button onclick="saveAndNext()" style="background:#2a9d8f;color:white;padding:12px 24px;border:none;border-radius:6px;font-weight:bold;margin-right:10px;">
+        ✅ Salvar e Ir para o Próximo
+      </button>
+      <button onclick="saveOnly()" style="background:#6c757d;color:white;padding:12px 24px;border:none;border-radius:6px;">
+        Salvar e Continuar Depois
+      </button>
+    </div>
+
+    <div class="outputs"><h3>✅ Saídas Parciais</h3><ul><li>Perfil empreendedor</li><li>Escolha do Negócio</li></ul></div>
+    <div class="gamification"><h3>🏆 Insígnia</h3><div class="badge">Primeiro Passo</div></div>
+  </main>
+  <script>
+    function saveProgress(id, data) {
+      let p = JSON.parse(localStorage.getItem('empreendedorismo-progress')) || {};
+      p[id] = { completed: true, ...data };
+      localStorage.setItem('empreendedorismo-progress', JSON.stringify(p));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const d = JSON.parse(localStorage.getItem('empreendedorismo-progress'))?.[1] || {};
+      document.getElementById('perfil').value = d.perfil || '';
+      document.getElementById('negocio').value = d.negocio || '';
+    });
+
+    function saveData() {
+      const p = document.getElementById('perfil').value.trim();
+      const n = document.getElementById('negocio').value.trim();
+      if (!p || !n) {
+        alert("⚠️ Preencha todos os campos antes de salvar.");
+        return false;
+      }
+      saveProgress(1, { perfil: p, negocio: n, notes: "Perfil: " + p + "\nNegócio: " + n });
+      return true;
+    }
+
+    function saveOnly() {
+      if (saveData()) {
+        alert('✅ Salvo! Você pode continuar depois.');
+      }
+    }
+
+    function saveAndNext() {
+      if (saveData()) {
+        alert('✅ Salvo! Indo para o próximo passo...');
+        setTimeout(() => {
+          window.location.href = "checkpoint2.html";
+        }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>

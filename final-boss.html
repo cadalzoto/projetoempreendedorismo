@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Grande Decisão | Projeto Empreendedorismo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Projeto Empreendedorismo</a>
+    <div class="nav-right">
+      <button onclick="document.body.classList.toggle('high-contrast')">Acessibilidade</button>
+    </div>
+  </header>
+  <main>
+    <div class="back-button" onclick="history.back()">← Voltar aos Checkpoints</div>
+    <h1>Final Boss – A Grande Decisão</h1>
+    <p>Seu plano está completo! Revise e gere seu documento final.</p>
+    
+    <div class="gamification">
+      <h2>🏆 Insígnia Final Desbloqueada!</h2>
+      <div class="badge">Empreendedor Visionário</div>
+      <p>Parabéns! Você concluiu todos os checkpoints.</p>
+    </div>
+
+    <button onclick="generateFinalPDF()" style="background:#e9c46a;color:#264653;padding:14px 28px;font-weight:bold;border:none;border-radius:8px;margin:24px 0;font-size:1.1rem;">
+      📄 Baixar Plano de Negócio em PDF
+    </button>
+
+    <div class="outputs">
+      <h3>📊 Resumo do Seu Plano</h3>
+      <div id="summary">Carregando...</div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    const progress = JSON.parse(localStorage.getItem('empreendedorismo-progress')) || {};
+    if (!progress[1]?.completed || !progress[2]?.completed || !progress[3]?.completed || !progress[4]?.completed) {
+      alert("⚠️ Complete todos os checkpoints antes de acessar a Grande Decisão.");
+      window.location.href = "index.html";
+    }
+
+    function generateFinalPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(20);
+      doc.text("Plano de Negócio Final", 20, 20);
+      doc.setFontSize(12);
+      doc.text("Projeto Empreendedorismo – Versão Local", 20, 30);
+      let y = 50;
+      const checkpoints = [
+        { id: 1, title: "1 – O Início da Jornada" },
+        { id: 2, title: "2 – Explorando o Território do Mercado" },
+        { id: 3, title: "3 – Construindo o Modelo de Negócio" },
+        { id: 4, title: "4 – Gerenciando os Recursos" }
+      ];
+      checkpoints.forEach(cp => {
+        const data = progress[cp.id];
+        doc.setFontSize(14);
+        doc.text(cp.title, 20, y);
+        y += 10;
+        if (data && data.notes) {
+          doc.setFontSize(10);
+          const lines = doc.splitTextToSize(data.notes, 170);
+          lines.forEach(line => {
+            if (y > 280) { doc.addPage(); y = 20; }
+            doc.text(line, 20, y);
+            y += 6;
+          });
+        } else {
+          doc.text("Não preenchido.", 20, y);
+          y += 10;
+        }
+        y += 10;
+      });
+      doc.save("Plano_de_Negocio_Projeto_Empreendedorismo.pdf");
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let html = '';
+      for (let i = 1; i <= 4; i++) {
+        const data = progress[i];
+        html += `<h4>Check ${i}</h4>`;
+        if (data && data.notes) {
+          html += `<p>${data.notes.replace(/\n/g, '<br>')}</p>`;
+        } else {
+          html += `<p><em>Erro: não deveria estar aqui sem dados.</em></p>`;
+        }
+      }
+      document.getElementById('summary').innerHTML = html;
+    });
+  </script>
+</body>
+</html>

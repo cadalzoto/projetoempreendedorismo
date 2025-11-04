@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explorando o Território do Mercado | Projeto Empreendedorismo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Projeto Empreendedorismo</a>
+    <div class="nav-right">
+      <button onclick="document.body.classList.toggle('high-contrast')">Acessibilidade</button>
+    </div>
+  </header>
+  <main>
+    <div class="back-button" onclick="history.back()">← Voltar aos Checkpoints</div>
+    <h1>2 – Explorando o Território do Mercado</h1>
+    <p>Defina seu cliente ideal e o ambiente competitivo:</p>
+    <textarea id="persona" placeholder="Descreva sua persona..." style="width:100%;height:120px;padding:12px;margin:16px 0;border:1px solid #ddd;border-radius:8px;"></textarea>
+    <textarea id="concorrencia" placeholder="Análise da concorrência..." style="width:100%;height:120px;padding:12px;margin:16px 0;border:1px solid #ddd;border-radius:8px;"></textarea>
+    
+    <div style="margin:20px 0;">
+      <button onclick="saveAndNext()" style="background:#2a9d8f;color:white;padding:12px 24px;border:none;border-radius:6px;font-weight:bold;margin-right:10px;">
+        ✅ Salvar e Ir para o Próximo
+      </button>
+      <button onclick="saveOnly()" style="background:#6c757d;color:white;padding:12px 24px;border:none;border-radius:6px;">
+        Salvar e Continuar Depois
+      </button>
+    </div>
+
+    <div class="outputs"><h3>✅ Saídas Parciais</h3><ul><li>Relatório de mercado</li><li>Persona definida</li><li>Mapa da jornada do cliente</li></ul></div>
+    <div class="gamification"><h3>🏆 Insígnia</h3><div class="badge">Explorador de Oportunidades</div></div>
+  </main>
+  <script>
+    const progress = JSON.parse(localStorage.getItem('empreendedorismo-progress')) || {};
+    if (!progress[1]?.completed) {
+      alert("⚠️ Complete o Checkpoint 1 primeiro.");
+      window.location.href = "index.html";
+    }
+
+    function saveProgress(id, data) {
+      let p = JSON.parse(localStorage.getItem('empreendedorismo-progress')) || {};
+      p[id] = { completed: true, ...data };
+      localStorage.setItem('empreendedorismo-progress', JSON.stringify(p));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const d = progress[2] || {};
+      document.getElementById('persona').value = d.persona || '';
+      document.getElementById('concorrencia').value = d.concorrencia || '';
+    });
+
+    function saveData() {
+      const p = document.getElementById('persona').value.trim();
+      const c = document.getElementById('concorrencia').value.trim();
+      if (!p || !c) {
+        alert("⚠️ Preencha todos os campos.");
+        return false;
+      }
+      saveProgress(2, { persona: p, concorrencia: c, notes: "Persona: " + p + "\nConcorrência: " + c });
+      return true;
+    }
+
+    function saveOnly() {
+      if (saveData()) {
+        alert('✅ Salvo! Você pode continuar depois.');
+      }
+    }
+
+    function saveAndNext() {
+      if (saveData()) {
+        alert('✅ Salvo! Indo para o próximo passo...');
+        setTimeout(() => {
+          window.location.href = "checkpoint3.html";
+        }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>
